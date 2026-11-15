@@ -171,5 +171,68 @@ sumario_boe <- function(fecha) {
 sumario_borme <- function(fecha) {
   check_date(fecha)
   fecha <- format_date(fecha)
-  req_template(req_api(), "borme/sumario/{fecha}")
+  xml <- req_api() |>
+    req_template("borme/sumario/{fecha}") |>
+    req_perform() |>
+    resp_body_xml()
+
+  items <- xml_find_all(xml, "//item")
+
+  item <- xml_find_all(items, "identificador|titulo")
+  m_item <- matrix(xml_text(item), ncol = 2, byrow = TRUE)
+  colnames(m_item) <- c("publication", "text")
+
+  pdfs <- xml_find_all(items, "url_pdf")
+  pdf_sizes <- do.call(rbind, xml_attrs(pdfs))
+  pdf_sizes <- apply(pdf_sizes, 1:2, as.numeric)
+  pdf_sizes2 <- cbind(pdf_sizes, pages = abs(pdf_sizes[, 4] - pdf_sizes[, 3]) +1)
+
+  # Like BOE there are some differences
+  # items[[1]] |> xml_parents() |> xml_name() |> cat(sep = ">")
+  # seccion>diario>sumario>data>response
+  # items[[length(items)]] |> xml_parents() |> xml_name() |> cat(sep = ">")
+  # apartado>seccion>diario>sumario>data>response
+
+  parent_item <- xml_parent(items)
+  type_pi <- xml_name(parent_item)
+  l_parent_item <- xml_length(parent_item)
+
+  # Expand apartado
+  w_apart <- which(type_pi == "apartado")
+  w_secc <- which(type_pi == "seccion")
+  m_apart <- attrs2matrix(parent_item[w_apart])
+  m_extra <- matrix(nrow = sum(l_parent_item[w_secc]), ncol = 2)
+  m_apart <- rbind(m_apart, m_extra)
+  colnames(m_apart) <- c("apartado_etq", "apartado")
+
+  # Expand seccion that are for apartado
+  seccion <- xml_find_all(xml, "//seccion")
+  m_seccion <- attrs2matrix(seccion)
+  rows <- rep(1, each = nrow(m_seccion))
+  times_rows <- rows
+  times_rows[w_apart] <- l_parent_item[w_apart]
+  r_apart <- rep(seq_along(rows), times = times_rows)
+  m_seccion <- m_seccion[r_apart, , drop = FALSE]
+  colnames(m_seccion) <- c("seccion_etq", "seccion")
+
+  info <- cbind(m_seccion,
+                m_apart,
+                m_item,
+                pdf_sizes2[, "pages", drop = FALSE])
+  sumario_nbo <- xml_find_all(xml, "//sumario/diario") |> xml_attrs() |> unlist(FALSE, FALSE)
+  sumario_code <- xml_find_first(xml, "//sumario_diario/identificador") |> xml_text()
+
+  if (!endsWith(sumario_code, sumario_nbo[[1]])) {
+    warning("Code doesn't match", immediate. = TRUE)
+  }
+  if (length(sumario_nbo) > 1) {
+    warning("More than one summary, using the latest id", immediate. = TRUE)
+  }
+
+  out <- cbind.data.frame(date =  as.Date(fecha, "%Y%m%d"),
+                          sumario_nbo = sumario_nbo[[1]],
+                          sumario_code = sumario_code,
+                          info)
+  out$pages <- as.numeric(out$pages)
+  out
 }

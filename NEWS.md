@@ -12,9 +12,9 @@
  * New function `valid_code()` returns a logical value instead of an error as 
   `check_code()`.
  
- * New functions `last_borme()`, `last_boe()` returning the date of the last valid publication.
+ * New functions `last_date()` returning the date of the last valid publication per journal.
  
- * Better handling of dates (new fecha_anulacion).
+ * Better handling of dates (new "fecha_anulacion").
  
  * `retrieve_sumario()` keeps all columns even if they are empty.
  

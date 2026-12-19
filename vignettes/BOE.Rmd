@@ -45,7 +45,7 @@ The easiest way to get a *sumario* is using `retrieve_sumario()`:
 
 ```{r sumario}
 library("BOE")
-(last_boe <- last_date_boe())
+(last_boe <- last_date())
 sumario_hoy <- retrieve_sumario(last_boe)
 head(sumario_hoy)
 ```

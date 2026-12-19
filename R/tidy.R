@@ -24,63 +24,15 @@
 #' @importFrom xml2 xml_text
 #' @importFrom xml2 xml_attrs
 tidy_sumario <- function(x) {
-  x <- xml_child(x, "data")
-  fechas <- xml_text(xml_find_all(x, "./meta/fecha"))
+  id <- xml_text(xml_find_all(x, "//identificador"))
 
-  # No content
-  col_names <- c(
-    "date", "sumario_nbo", "sumario_code", "section",
-    "section_number", "departament", "departament_etq",
-    "epigraph", "text", "publication", "pages"
-  )
-  if (length(fechas) == 0) {
-    warning("No data")
-    m <- matrix(NA, ncol = 11, nrow = 0)
-    colnames(m) <- col_names
-    return(as.data.frame(m))
+  if (grepl("BOE-S", id, fixed = TRUE)) {
+    parse_sumario_boe(x)
+  } else if (grepl("BORME-S", id, fixed = TRUE)) {
+    parse_sumario_borme(x)
+  } else {
+    stop("Not a sumario")
   }
-  nbo <- xml_attr(xml_find_all(x, "./diario"), "nbo")
-
-  # Diario > section > Departamento > Ep<U+00ED>grafe > Publicacion
-  Diario <- xml_find_all(x, "//diario")
-
-  Sumario_nbo <- xml_child(Diario, "sumario_nbo")
-  sumario_nbo <- xml_attr(Sumario_nbo, "id")
-  journal <- gsub("-.*", "", sumario_nbo)
-
-  # Change the colnames based on the journal
-  # Diario > section > Emisor > Publicacion
-  # In case there are two summaries on the same day
-  # This prevents a warning of condition has length > 1
-  journal <- unique(journal)
-  if (journal == "BORME") {
-    grep_r <- grepl("departament", col_names, fixed = TRUE)
-    col_names[grep_r] <- c("emisor", "emisor_etq")
-  }
-
-  Publicaciones <- xml_find_all(x, "//item")
-
-  pages <- xml_find_all(Publicaciones, "./urlPdf")
-  pages <- xml_attr(pages, "numPag")
-  publications_id <- xml_attr(Publicaciones, "id")
-  publications_txt <- xml_text(xml_find_all(Publicaciones, "//item/titulo"))
-
-  # Those that have epigrafe are recovered
-  publi <- vapply(Publicaciones, recover_publication, character(5L))
-
-  m <- cbind(
-    fechas, nbo, sumario_nbo, t(publi),
-    publications_txt, publications_id, pages
-  )
-  colnames(m) <- col_names
-  m <- as.data.frame(m, stringsAsFactors = FALSE)
-  m$pages <- as.numeric(m$pages)
-  m$date <- as.Date(m$date, format = "%d/%m/%Y")
-  stopifnot(
-    "Number of columns retrieved do not match expectations" =
-      ncol(m) == 11
-  )
-  m
 }
 
 recover_publication <- function(x) {

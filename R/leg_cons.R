@@ -100,6 +100,11 @@ sumario_boe <- function(fecha) {
     req_perform() |>
     resp_body_xml()
 
+  parse_sumario_boe(xml)
+}
+
+parse_sumario_boe <- function(xml) {
+
   # Item is the base
   items <- xml_find_all(xml, "//item")
   item <- xml_find_all(items, "identificador|titulo")
@@ -160,9 +165,9 @@ sumario_boe <- function(fecha) {
     warning("More than one summary, using the latest id", immediate. = TRUE)
   }
   out <- cbind.data.frame(date =  as.Date(fecha, "%Y%m%d"),
-               sumario_nbo = sumario_nbo[[1]],
-               sumario_code = sumario_code,
-               info)
+                          sumario_nbo = sumario_nbo[[1]],
+                          sumario_code = sumario_code,
+                          info)
   out$pages <- as.numeric(out$pages)
   out
 }
@@ -175,6 +180,10 @@ sumario_borme <- function(fecha) {
     req_perform() |>
     resp_body_xml()
 
+  parse_sumario_borme(xml)
+}
+
+parse_sumario_borme <- function(xml) {
   items <- xml_find_all(xml, "//item")
 
   item <- xml_find_all(items, "identificador|titulo")

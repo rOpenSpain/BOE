@@ -1,81 +1,73 @@
 http_interactions:
 - request:
-    method: get
+    method: GET
     uri: https://boe.es/diario_boe/xml.php?id=BOE-A-2017-5
-    body:
-      encoding: ''
-      string: ''
-    headers:
-      Accept: application/json, text/xml, application/xml, */*
   response:
-    status:
-      status_code: 200
-      category: Success
-      reason: OK
-      message: 'Success: (200) OK'
+    status: 200
     headers:
-      date: Sun, 21 Feb 2021 11:43:43 GMT
-      server: Apache
-      x-frame-options: SAMEORIGIN
-      x-robots-tag: noindex
-      content-security-policy: 'default-src ''none''; script-src ''unsafe-inline''
-        ''unsafe-eval'' ''self'' ; connect-src ''self'' ; img-src ''self'' eur-lex.europa.eu
-        data: ; style-src ''unsafe-inline'' ''self'' *.boe.es ; font-src ''self''
-        ; child-src ''self''  www.youtube.com afirma: ; object-src ''self'' ; media-src
-        ''self'''
-      content-length: '6218'
-      content-type: application/xml; charset=utf-8
-      x-varnish: '62475566'
-      age: '0'
-      via: 1.1 varnish-v4
-      accept-ranges: bytes
+      Date: Mon, 09 Nov 2026 12:58:11 GMT
+      Content-Type: application/xml; charset=utf-8
+      X-Robots-Tag: noindex
+      Access-Control-Allow-Origin: '*'
+      link: <https://www.boe.es/buscar/xml.php?id=BOE-A-2017-5>; rel="canonical"
+      Content-Security-Policy: 'default-src afirma://* ; script-src ''unsafe-inline''
+        ''unsafe-eval'' ''self'' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/
+        ; frame-src ''self'' https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/  afirma://*
+        ; connect-src https://www.google.com/recaptcha/ ''self'' ; img-src ''self''
+        eur-lex.europa.eu data: ; style-src ''unsafe-inline'' ''self'' *.boe.es ;
+        font-src ''self'' ; child-src ''self''  www.youtube.com afirma://* ; object-src
+        ''self''; media-src ''self'' ; frame-ancestors ''self'' always'
+      X-Frame-Options: SAMEORIGIN
+      Age: '0'
+      Accept-Ranges: bytes
+      Transfer-Encoding: chunked
+      Strict-Transport-Security: max-age=31536000
     body:
-      encoding: UTF-8
-      file: no
       string: |
         <?xml version="1.0" encoding="UTF-8"?>
         <documento fecha_actualizacion="20181107130555">
           <metadatos>
             <identificador>BOE-A-2017-5</identificador>
+            <origen_legislativo codigo="1">Estatal</origen_legislativo>
+            <departamento codigo="9279">Ministerio de Hacienda y Función Pública</departamento>
+            <rango codigo="1370">Resolución</rango>
+            <fecha_disposicion>20161214</fecha_disposicion>
+            <numero_oficial/>
             <titulo>Resolución de 14 de diciembre de 2016, de la Dirección General de la Función Pública, por la que se publica convocatoria para la provisión de puesto de trabajo reservado a funcionarios de administración local con habilitación de carácter nacional por el sistema de libre designación.</titulo>
             <diario codigo="BOE">Boletín Oficial del Estado</diario>
+            <fecha_publicacion>20170102</fecha_publicacion>
             <diario_numero>1</diario_numero>
             <seccion>2</seccion>
             <subseccion>B</subseccion>
-            <departamento codigo="9279">Ministerio de Hacienda y Función Pública</departamento>
-            <rango codigo="1370">Resolución</rango>
-            <numero_oficial/>
-            <fecha_disposicion>20161214</fecha_disposicion>
-            <fecha_publicacion>20170102</fecha_publicacion>
-            <fecha_vigencia/>
-            <fecha_derogacion/>
-            <letra_imagen>A</letra_imagen>
             <pagina_inicial>28</pagina_inicial>
             <pagina_final>29</pagina_final>
-            <suplemento_letra_imagen/>
             <suplemento_pagina_inicial/>
             <suplemento_pagina_final/>
-            <estatus_legislativo/>
-            <origen_legislativo codigo="1">Estatal</origen_legislativo>
-            <estado_consolidacion codigo=""/>
-            <judicialmente_anulada>N</judicialmente_anulada>
-            <vigencia_agotada>N</vigencia_agotada>
-            <estatus_derogacion>N</estatus_derogacion>
+            <url_pdf>https://www.boe.es/boe/dias/2017/01/02/pdfs/BOE-A-2017-5.pdf</url_pdf>
             <url_epub/>
-            <url_pdf>/boe/dias/2017/01/02/pdfs/BOE-A-2017-5.pdf</url_pdf>
             <url_pdf_catalan/>
             <url_pdf_euskera/>
             <url_pdf_gallego/>
             <url_pdf_valenciano/>
+            <estatus_legislativo/>
+            <fecha_vigencia/>
+            <estatus_derogacion>N</estatus_derogacion>
+            <fecha_derogacion/>
+            <judicialmente_anulada>N</judicialmente_anulada>
+            <fecha_anulacion/>
+            <vigencia_agotada>N</vigencia_agotada>
+            <estado_consolidacion codigo="0"/>
+            <letra_imagen>A</letra_imagen>
+            <suplemento_letra_imagen/>
           </metadatos>
           <analisis>
-            <notas/>
             <materias/>
-            <alertas/>
+            <notas/>
             <referencias>
               <anteriores/>
               <posteriores/>
             </referencias>
+            <alertas/>
           </analisis>
           <texto>
             <p xmlns:xhtml="http://www.w3.org/1999/xhtml" class="parrafo">De conformidad con lo dispuesto en el apartado veinticinco del artículo primero de la Ley 27/2013, de 27 de diciembre, de racionalización y sostenibilidad de la Administración Local, así como del artículo 28.2 del Real Decreto 1732/1994, de 29 de julio, según la modificación efectuada por el Real Decreto 834/2003, de 27 de junio, y en uso de las competencias conferidas en el Real Decreto 424/2016, de 11 de noviembre, por el que se desarrolla la estructura orgánica básica del Ministerio de Hacienda y Función Pública, esta Dirección General acuerda publicar, en extracto, la convocatoria para la provisión por el sistema de libre designación del puesto de Intervención de clase primera, de la Diputación Provincial de Cuenca, reservado a funcionarios de Administración Local con habilitación de carácter nacional y relacionado en el anexo, con arreglo a las siguientes bases:</p>
@@ -96,5 +88,5 @@ http_interactions:
             <p xmlns:xhtml="http://www.w3.org/1999/xhtml" class="parrafo">Publicación íntegra de la convocatoria: Resolución de 18 de noviembre de 2016, de la Viceconsejería de Administración Local y Coordinación Administrativa de la Junta de Comunidades de Castilla- La Mancha (publicada en el Diario Oficial de Castilla-La Mancha núm. 234, de 1 de diciembre de 2016).</p>
           </texto>
         </documento>
-  recorded_at: 2021-02-21 11:43:43 GMT
-  recorded_with: vcr/0.6.0, webmockr/0.7.4
+  recorded_at: 2026-11-09 12:58:07
+recorded_with: VCR-vcr/2.1.0

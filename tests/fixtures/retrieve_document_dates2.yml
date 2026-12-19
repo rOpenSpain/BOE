@@ -1,74 +1,64 @@
 http_interactions:
 - request:
-    method: get
+    method: GET
     uri: https://boe.es/diario_boe/xml.php?id=BOE-A-2009-54
-    body:
-      encoding: ''
-      string: ''
-    headers:
-      Accept: application/json, text/xml, application/xml, */*
   response:
-    status:
-      status_code: 200
-      category: Success
-      reason: OK
-      message: 'Success: (200) OK'
+    status: 200
     headers:
-      date: Sat, 26 Mar 2022 21:48:55 GMT
-      server: Apache
-      x-frame-options: SAMEORIGIN
-      x-robots-tag: noindex
-      access-control-allow-origin: '*'
+      Date: Mon, 09 Nov 2026 15:44:37 GMT
+      Content-Type: application/xml; charset=utf-8
+      X-Robots-Tag: noindex
+      Access-Control-Allow-Origin: '*'
       link: <https://www.boe.es/buscar/xml.php?id=BOE-A-2009-54>; rel="canonical"
-      content-security-policy: 'default-src ''none''; script-src ''unsafe-inline''
-        ''unsafe-eval'' ''self'' ; connect-src ''self'' ; img-src ''self'' eur-lex.europa.eu
-        data: ; style-src ''unsafe-inline'' ''self'' *.boe.es ; font-src ''self''
-        ; child-src ''self''  www.youtube.com afirma: ; object-src ''self'' ; media-src
-        ''self'''
-      content-type: application/xml; charset=utf-8
-      x-varnish: '136838511'
-      age: '0'
-      via: 1.1 varnish-v4
-      transfer-encoding: chunked
-      accept-ranges: bytes
+      Content-Security-Policy: 'default-src afirma://* ; script-src ''unsafe-inline''
+        ''unsafe-eval'' ''self'' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/
+        ; frame-src ''self'' https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/  afirma://*
+        ; connect-src https://www.google.com/recaptcha/ ''self'' ; img-src ''self''
+        eur-lex.europa.eu data: ; style-src ''unsafe-inline'' ''self'' *.boe.es ;
+        font-src ''self'' ; child-src ''self''  www.youtube.com afirma://* ; object-src
+        ''self''; media-src ''self'' ; frame-ancestors ''self'' always'
+      X-Frame-Options: SAMEORIGIN
+      Age: '0'
+      Accept-Ranges: bytes
+      Transfer-Encoding: chunked
+      Strict-Transport-Security: max-age=31536000
     body:
-      encoding: UTF-8
-      file: no
       string: |
         <?xml version="1.0" encoding="UTF-8"?>
-        <documento fecha_actualizacion="20190617175601">
+        <documento fecha_actualizacion="20251219132601">
           <metadatos>
             <identificador>BOE-A-2009-54</identificador>
+            <origen_legislativo codigo="1">Estatal</origen_legislativo>
+            <departamento codigo="5251">Ministerio de Industria, Turismo y Comercio</departamento>
+            <rango codigo="1350">Orden</rango>
+            <fecha_disposicion>20081226</fecha_disposicion>
+            <numero_oficial>ITC/3837/2008</numero_oficial>
             <titulo>Orden ITC/3837/2008, de 26 de diciembre, por la que se aprueban las cuotas de la Corporación de Reservas Estratégicas de Productos Petrolíferos correspondientes al ejercicio 2009.</titulo>
             <diario codigo="BOE">Boletín Oficial del Estado</diario>
+            <fecha_publicacion>20090102</fecha_publicacion>
             <diario_numero>2</diario_numero>
             <seccion>1</seccion>
             <subseccion/>
-            <departamento codigo="5251">Ministerio de Industria, Turismo y Comercio</departamento>
-            <rango codigo="1350">Orden</rango>
-            <numero_oficial>ITC/3837/2008</numero_oficial>
-            <fecha_disposicion>20081226</fecha_disposicion>
-            <fecha_publicacion>20090102</fecha_publicacion>
-            <fecha_vigencia>20090103</fecha_vigencia>
-            <fecha_derogacion/>
-            <letra_imagen>A</letra_imagen>
             <pagina_inicial>163</pagina_inicial>
             <pagina_final>164</pagina_final>
-            <suplemento_letra_imagen/>
             <suplemento_pagina_inicial/>
             <suplemento_pagina_final/>
-            <estatus_legislativo>L</estatus_legislativo>
-            <origen_legislativo codigo="1">Estatal</origen_legislativo>
-            <estado_consolidacion codigo=""/>
-            <judicialmente_anulada>N</judicialmente_anulada>
-            <vigencia_agotada>N</vigencia_agotada>
-            <estatus_derogacion>N</estatus_derogacion>
+            <url_pdf>https://www.boe.es/boe/dias/2009/01/02/pdfs/BOE-A-2009-54.pdf</url_pdf>
             <url_epub/>
-            <url_pdf>/boe/dias/2009/01/02/pdfs/BOE-A-2009-54.pdf</url_pdf>
             <url_pdf_catalan/>
             <url_pdf_euskera/>
             <url_pdf_gallego/>
             <url_pdf_valenciano/>
+            <estatus_legislativo>L</estatus_legislativo>
+            <fecha_vigencia>20090103</fecha_vigencia>
+            <estatus_derogacion>N</estatus_derogacion>
+            <fecha_derogacion/>
+            <judicialmente_anulada>N</judicialmente_anulada>
+            <fecha_anulacion/>
+            <vigencia_agotada>N</vigencia_agotada>
+            <estado_consolidacion codigo="0"/>
+            <letra_imagen>A</letra_imagen>
+            <suplemento_letra_imagen/>
             <url_eli>https://www.boe.es/eli/es/o/2008/12/26/itc3837</url_eli>
           </metadatos>
           <metadata-eli>
@@ -79,6 +69,11 @@ http_interactions:
                 <eli:id_local rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BOE-A-2009-54</eli:id_local>
                 <eli:date_document rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2008-12-26</eli:date_document>
                 <eli:number rdf:datatype="http://www.w3.org/2001/XMLSchema#string">itc3837</eli:number>
+                <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/1734"/>
+                <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/3069"/>
+                <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/3889"/>
+                <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/4000"/>
+                <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5575"/>
                 <eli:has_member>
                   <eli:LegalResource rdf:about="https://www.boe.es/eli/es/o/2008/12/26/itc3837/dof">
                     <eli:jurisdiction rdf:resource="http://www.elidata.es/mdr/authority/jurisdiction/1/es"/>
@@ -86,13 +81,18 @@ http_interactions:
                     <eli:id_local rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BOE-A-2009-54</eli:id_local>
                     <eli:date_document rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2008-12-26</eli:date_document>
                     <eli:number rdf:datatype="http://www.w3.org/2001/XMLSchema#string">itc3837</eli:number>
+                    <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/1734"/>
+                    <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/3069"/>
+                    <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/3889"/>
+                    <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/4000"/>
+                    <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5575"/>
                     <eli:version rdf:resource="http://www.elidata.es/mdr/authority/version/dof"/>
                     <eli:is_member_of rdf:resource="https://www.boe.es/eli/es/o/2008/12/26/itc3837"/>
                     <eli:is_realized_by>
                       <eli:LegalExpression rdf:about="https://www.boe.es/eli/es/o/2008/12/26/itc3837/dof/spa">
                         <eli:language rdf:resource="http://www.elidata.es/mdr/authority/language/spa"/>
                         <eli:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Orden ITC/3837/2008, de 26 de diciembre, por la que se aprueban las cuotas de la Corporación de Reservas Estratégicas de Productos Petrolíferos correspondientes al ejercicio 2009.</eli:title>
-                        <eli:publisher rdf:resource="www.boe.es"/>
+                        <eli:publisher_agent rdf:resource="https://www.boe.es"/>
                         <eli:date_publication rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2009-01-02</eli:date_publication>
                         <eli:realizes rdf:resource="https://www.boe.es/eli/es/o/2008/12/26/itc3837/dof"/>
                         <eli:is_embodied_by>
@@ -121,7 +121,6 @@ http_interactions:
             </rdf:RDF>
           </metadata-eli>
           <analisis>
-            <notas/>
             <materias>
               <materia codigo="1734" orden="">Corporación de Reservas Estratégicas de Productos Petrolíferos</materia>
               <materia codigo="3069" orden="">Distribución de energía</materia>
@@ -129,9 +128,7 @@ http_interactions:
               <materia codigo="4000" orden="">Hidrocarburos</materia>
               <materia codigo="5575" orden="">Productos petrolíferos</materia>
             </materias>
-            <alertas>
-              <alerta codigo="115" orden="">Energía</alerta>
-            </alertas>
+            <notas/>
             <referencias>
               <anteriores>
                 <anterior referencia="BOE-A-2004-15457" orden="3060">
@@ -146,6 +143,9 @@ http_interactions:
                 </posterior>
               </posteriores>
             </referencias>
+            <alertas>
+              <alerta codigo="115" orden="">Energía</alerta>
+            </alertas>
           </analisis>
           <texto>
             <p class="parrafo">El Real Decreto 1716/2004, de 23 de julio, por el que se regula la obligación de mantenimiento de existencias mínimas de seguridad, la diversificación de abastecimiento de gas natural y la Corporación de Reservas Estratégicas de Productos Petrolíferos, según quedó modificado por el Real Decreto 1766/2007, de 28 de diciembre, establece en sus artículos 25 y 26 que, por Orden del Ministro de Industria, Turismo y Comercio se establecerán las cuotas unitarias por grupo de productos que, por tonelada métrica o metro cúbico vendido o consumido, y a abonar de forma proporcional a los días de existencias estratégicas, o en su caso de existencias mínimas de seguridad, mantenidos por CORES, habrán de satisfacer a la Corporación los sujetos obligados a mantener existencias mínimas de seguridad de productos petrolíferos, así como las cuotas que, en función de su participación en el mercado, habrán de satisfacer anualmente a la Corporación los sujetos obligados a mantener existencias mínimas de seguridad de gases licuados del petróleo y de gas natural, y a diversificar el suministro de gas natural.</p>
@@ -168,5 +168,5 @@ http_interactions:
             <p class="parrafo_2">Madrid, 26 de diciembre de 2008.–El Ministro de Industria, Turismo y Comercio, P. D. (Orden ITC/3187/2004, de 4 de octubre), el Secretario General de Energía, Pedro Luis Marín Uribe.</p>
           </texto>
         </documento>
-  recorded_at: 2022-03-26 21:48:55 GMT
-  recorded_with: vcr/1.0.2, webmockr/0.8.0
+  recorded_at: 2026-11-09 15:44:37
+recorded_with: VCR-vcr/2.1.0

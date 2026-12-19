@@ -159,7 +159,6 @@ sumario_boe <- function(fecha) {
   if (length(sumario_nbo) > 1) {
     warning("More than one summary, using the latest id", immediate. = TRUE)
   }
-
   out <- cbind.data.frame(date =  as.Date(fecha, "%Y%m%d"),
                sumario_nbo = sumario_nbo[[1]],
                sumario_code = sumario_code,
@@ -184,33 +183,34 @@ sumario_borme <- function(fecha) {
 
   pdfs <- xml_find_all(items, "url_pdf")
   pdf_sizes <- do.call(rbind, xml_attrs(pdfs))
-  pdf_sizes <- apply(pdf_sizes, 1:2, as.numeric)
-  pdf_sizes2 <- cbind(pdf_sizes, pages = abs(pdf_sizes[, 4] - pdf_sizes[, 3]) +1)
+  pdf_sizes <- apply(pdf_sizes, 2L, as.numeric)
+  pdf_sizes2 <- cbind(pdf_sizes, pages = abs(pdf_sizes[, 4] - pdf_sizes[, 3]) + 1L)
 
-  # Like BOE there are some differences
-  # items[[1]] |> xml_parents() |> xml_name() |> cat(sep = ">")
-  # seccion>diario>sumario>data>response
-  # items[[length(items)]] |> xml_parents() |> xml_name() |> cat(sep = ">")
-  # apartado>seccion>diario>sumario>data>response
+  # Structure
+  # items[[1]] |> xml_parents() |> xml_name() |> cat(sep = "<")
+  # items<seccion<diario<sumario<data<response
+  # items[[length(items)]] |> xml_parents() |> xml_name() |> cat(sep = "<")
+  # item<apartado<seccion<diario<sumario<data<response
 
   parent_item <- xml_parent(items)
   type_pi <- xml_name(parent_item)
   l_parent_item <- xml_length(parent_item)
 
   # Expand apartado
-  w_apart <- which(type_pi == "apartado")
   w_secc <- which(type_pi == "seccion")
+  w_apart <- which(type_pi == "apartado")
+
   m_apart <- attrs2matrix(parent_item[w_apart])
   m_extra <- matrix(nrow = sum(l_parent_item[w_secc]), ncol = 2)
-  m_apart <- rbind(m_apart, m_extra)
+  m_apart <- rbind(m_extra, m_apart)
   colnames(m_apart) <- c("apartado_etq", "apartado")
 
-  # Expand seccion that are for apartado
+  # Expand seccion to match those with apartados
   seccion <- xml_find_all(xml, "//seccion")
   m_seccion <- attrs2matrix(seccion)
   rows <- rep(1, each = nrow(m_seccion))
   times_rows <- rows
-  times_rows[w_apart] <- l_parent_item[w_apart]
+  times_rows[xml_name(xml_children(seccion)) != "item"] <- l_parent_item[w_apart]
   r_apart <- rep(seq_along(rows), times = times_rows)
   m_seccion <- m_seccion[r_apart, , drop = FALSE]
   colnames(m_seccion) <- c("seccion_etq", "seccion")

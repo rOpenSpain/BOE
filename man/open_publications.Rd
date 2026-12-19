@@ -17,7 +17,7 @@ This function opens urls in your browser.
 }
 \examples{
 \dontrun{
-sumario <- retrieve_sumario(last_date_boe())
+sumario <- retrieve_sumario(last_date())
 url_publications(sumario[1:10, ])
 }
 }

@@ -17,7 +17,7 @@ Transform the date and publication code to the urls to the publications on pdf f
 }
 \examples{
 \donttest{
-sumario <- retrieve_sumario(last_date_boe())
+sumario <- retrieve_sumario(last_date())
 url_publications(sumario[1:10, ])
 }
 }

@@ -19,7 +19,7 @@ Obtain a \emph{sumario} and tidy it in a table.
 }
 \examples{
 \donttest{
-retrieve_sumario(last_date_boe())
+retrieve_sumario(last_date())
 }
 }
 \seealso{

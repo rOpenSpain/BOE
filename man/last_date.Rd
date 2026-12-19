@@ -2,13 +2,12 @@
 % Please edit documentation in R/last_date_boe.R
 \name{last_date}
 \alias{last_date}
-\alias{last_boe}
-\alias{last_borme}
 \title{Last day of publication}
 \usage{
-last_boe()
-
-last_borme()
+last_date(journal = "BOE")
+}
+\arguments{
+\item{journal}{Either BOE or BORME.}
 }
 \value{
 A date in character format \%Y-\%m-\%d.
@@ -21,6 +20,6 @@ Returns the date of the last publication under normal circumstances.
 }
 }
 \examples{
-last_boe()
-last_borme()
+last_date()
+last_date("BORME")
 }

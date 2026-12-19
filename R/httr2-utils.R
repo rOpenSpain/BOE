@@ -1,3 +1,6 @@
+#' Interact with the new API
+#'
+#' @references <https://www.boe.es/datosabiertos/api/api.php>
 #' @importFrom httr2 request
 #' @importFrom httr2 req_headers
 #' @importFrom httr2 req_user_agent
@@ -5,6 +8,7 @@
 #' @importFrom httr2 req_throttle
 #' @importFrom httr2 req_retry
 #' @importFrom httr2 req_error
+#' @keywords internal
 req_api <- function(...) {
   force(BASE_URL)
   request(BASE_URL) |>

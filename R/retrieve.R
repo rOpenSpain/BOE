@@ -20,7 +20,11 @@ retrieve_sumario <- function(date, journal = "BOE") {
   }
   check_date(date)
   journal <- match.arg(journal, c("BOE", "BORME"))
-  sumario_boe(date)
+  if (identical(journal, "BOE")) {
+    sumario_boe(date)
+  } else {
+    sumario_borme(date)
+  }
 }
 
 

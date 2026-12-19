@@ -9,7 +9,7 @@
 # @seealso [tidy_sumario] to learn about the format of the output
 #' @examples
 #' \donttest{
-#' retrieve_sumario(last_date_boe())
+#' retrieve_sumario(last_date())
 #' }
 retrieve_sumario <- function(date, journal = "BOE") {
   is_cve <- is.character(date) && (startsWith(date, "BOE") || startsWith(date, "BORME"))
@@ -65,7 +65,7 @@ retrieve_document <- function(cve) {
 #' @return A character vector with the urls to get the publications in pdf format.
 #' @examples
 #' \donttest{
-#' sumario <- retrieve_sumario(last_date_boe())
+#' sumario <- retrieve_sumario(last_date())
 #' url_publications(sumario[1:10, ])
 #' }
 url_publications <- function(sumario) {
@@ -96,7 +96,7 @@ url_publications <- function(sumario) {
 #' @importFrom utils browseURL
 #' @examples
 #' \dontrun{
-#' sumario <- retrieve_sumario(last_date_boe())
+#' sumario <- retrieve_sumario(last_date())
 #' url_publications(sumario[1:10, ])
 #' }
 open_publications <- function(sumario) {
